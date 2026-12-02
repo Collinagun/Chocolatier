@@ -13,3 +13,5 @@ https://github.com/Collinagun/Chocolatier
 
 ## References 
 “How to Use EJS to Template Your Node Application.” DigitalOcean, https://www.digitalocean.com/community/tutorials/how-to-use-ejs-to-template-your-node-application. Accessed 1 Dec. 2026.
+
+Deepseek has assisted
