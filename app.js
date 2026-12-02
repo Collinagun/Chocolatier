@@ -6,9 +6,18 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var mongoose = require('mongoose'); // ADDED: Mongoose for MongoDB
+var methodOverride = require('method-override'); // ADDED: For PUT and DELETE requests
+
+// REQUIRED: Database Connection
+// Pulls the connection string from the .env file to keep credentials secure
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('MongoDB Connected Successfully'))
+  .catch(err => console.error('MongoDB Connection Error:', err));
 
 var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
+var usersRouter = require('./routes/users'); // Left in just in case it was needed for bonus
+var chocolatesRouter = require('./routes/chocolates'); // New
 
 var app = express();
 
@@ -22,8 +31,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Override with POST having ?_method=DELETE or ?_method=PUT
+// Allows our HTML forms to trigger Express DELETE and PUT routes
+app.use(methodOverride('_method'));
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/chocolates', chocolatesRouter); // New
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
