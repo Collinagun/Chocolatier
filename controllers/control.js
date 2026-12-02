@@ -1,4 +1,4 @@
-const Sweets = require('models\Sweets.js');
+const Sweets = require('../models/Sweets.js');
 
 // Displays all chocolates (Index)
 exports.getAllChocolates = async (req, res) => {
