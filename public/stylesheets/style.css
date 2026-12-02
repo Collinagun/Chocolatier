@@ -1,8 +1,68 @@
+/* Base Typography & Colors */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    background-color: #fcf9f2;
+    color: #332d2a;
 }
 
-a {
-  color: #00B7FF;
+/* Applys elegant serif font from Google Fonts to headings */
+h1, h2, h3, h4, h5, h6, .font-heading, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    color: #3E2723;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Navbar Overrides */
+/* Overrides Bootstrap's default bg-dark */
+.navbar.bg-dark {
+    background-color: #2c1a14 !important; /* Deep rich chocolate */
+    border-bottom: 3px solid #c5a059; /* Gold trim */
+}
+
+.navbar-brand {
+    color: #fcf9f2 !important;
+    font-size: 1.5rem;
+}
+
+/* Cards & UI Elements */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 10px; /* Softer, premium corners */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(62, 39, 35, 0.15) !important;
+}
+
+.card-header.bg-dark {
+    background-color: #2c1a14 !important;
+}
+
+/* Buttons */
+.btn-dark {
+    background-color: #3E2723;
+    border-color: #3E2723;
+}
+
+.btn-dark:hover {
+    background-color: #2c1a14;
+    border-color: #2c1a14;
+}
+
+.btn-primary {
+    background-color: #c5a059;
+    border-color: #c5a059;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #b08d47;
+    border-color: #b08d47;
+    color: white;
+}
+
+/* Footer */
+footer.bg-dark {
+    background-color: #2c1a14 !important;
+    border-top: 3px solid #c5a059;
 }

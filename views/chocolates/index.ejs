@@ -1,0 +1,39 @@
+<!-- Chocolate Database -->
+
+<%- include('views\partials\header.ejs') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="font-heading">Chocolate Selection</h1>
+    <a href="/chocolates/new" class="btn btn-dark"><i class="fa-solid fa-plus me-2"></i>Add New Choco</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% if (chocolates.length === 0) { %>
+        <div class="col-12 text-center py-5">
+            <h4>No chocolates found</h4>
+        </div>
+    <% } else { %>
+        <% chocolates.forEach(chocolate => { %>
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <!-- Placeholder image if user didn't provide one -->
+                    <img src="<%= chocolate.imageUrl || 'https://via.placeholder.com/300x200?text=Chocolate' %>" class="card-img-top" alt="<%= chocolate.name %>" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0"><%= chocolate.name %></h5>
+                            <span class="badge bg-secondary"><%= chocolate.type %></span>
+                        </div>
+                        <p class="card-text text-muted small mb-2"><%= chocolate.brand %></p>
+                        <p class="card-text fw-bold">$<%= chocolate.price.toFixed(2) %></p>
+                    </div>
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                        <a href="/chocolates/<%= chocolate._id %>" class="btn btn-outline-dark btn-sm">View Details</a>
+                        <a href="/chocolates/<%= chocolate._id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</div>
+
+<%- include('views/partials/footer') %>

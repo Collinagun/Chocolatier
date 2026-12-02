@@ -1,0 +1,66 @@
+<!-- Displays chocolate details -->
+
+<%- include('views/partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="row g-0">
+                <div class="col-md-5">
+                    <img src="<%= chocolate.imageUrl || 'https://via.placeholder.com/400x600?text=Chocolate' %>" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="<%= chocolate.name %>">
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body p-4">
+                        <h2 class="card-title font-heading mb-1"><%= chocolate.name %></h2>
+                        <p class="text-muted mb-3">by <%= chocolate.brand %></p>
+                        
+                        <h4 class="text-success mb-4">$<%= chocolate.price.toFixed(2) %></h4>
+                        
+                        <p class="card-text"><%= chocolate.description || 'No description provided.' %></p>
+                        
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item"><strong>Type:</strong> <%= chocolate.type %></li>
+                            <li class="list-group-item"><strong>Cocoa %:</strong> <%= chocolate.cocoaPercent ? chocolate.cocoaPercent + '%' : 'N/A' %></li>
+                            <li class="list-group-item"><strong>Origin:</strong> <%= chocolate.origin || 'Unknown' %></li>
+                        </ul>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/chocolates" class="btn btn-outline-secondary">Back to List</a>
+                            <div>
+                                <a href="/chocolates/<%= chocolate._id %>/edit" class="btn btn-primary">Edit</a>
+                                <!-- Delete Button triggers Model -->
+                                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Code -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteModalLabel">Remove Chocolate</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong><%= chocolate.name %></strong>? (IRREVERSIBLE)
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <!-- Form to submit the Delete request -->
+        <form action="/chocolates/<%= chocolate._id %>?_method=DELETE" method="POST">
+            <button type="submit" class="btn btn-danger">Yes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('views/partials/footer') %>

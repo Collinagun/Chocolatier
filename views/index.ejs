@@ -1,10 +1,29 @@
 <%- include('partials/header') %>
 
-<article>
-    <h2>Welcome to Chocolatier Imperial!</h2>
-    <p>
-        Please select an option below to start.
-    </p>
-</article>
+<!-- Hero Section -->
+<div class="p-5 mb-4 rounded-3 text-center" style="background: linear-gradient(rgba(44, 26, 20, 0.8), rgba(44, 26, 20, 0.8)), url('https://images.unsplash.com/photo-1511381939415-e44015466834?q=80&w=2000&auto=format&fit=crop') center/cover;">
+    <div class="container-fluid py-5 text-light">
+        <h1 class="display-4 font-heading fw-bold mb-3">Welcome to Chocolatier Imperial</h1>
+        <a href="/chocolates" class="btn btn-primary btn-lg px-4 gap-3">
+            <i class="fa-solid fa-list me-2"></i>View the Collection
+        </a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 bg-white border rounded-3 shadow-sm">
+            <h2 class="font-heading">Chocolate Collection</h2>
+            <a href="/chocolates" class="btn btn-outline-dark">Browse Chocolates</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 bg-light border rounded-3 shadow-sm">
+            <h2 class="font-heading">Manage Catalog</h2>
+            <a href="/chocolates/new" class="btn btn-dark">Add New Chocolate</a>
+        </div>
+    </div>
+</div>
 
 <%- include('partials/footer') %>
